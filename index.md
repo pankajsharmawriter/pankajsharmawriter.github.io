@@ -50,4 +50,5 @@ For any query, contact me at **pankajsharmawriter@gmail.com**.
 -  [How to Create a Multilevel Heading List in Google Docs](./multilevellistgoogledocs.md)
 -  [How to use SDLC](./sdlc.md)
 -  [Create a technical writing AI agent on Hugging Face without coding](./technicalwritingagent.md)
+-  [How to use Postman for API documentation](./apidocpostman.md)
   
