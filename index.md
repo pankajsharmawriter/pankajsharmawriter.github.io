@@ -22,7 +22,7 @@ I hold a Bachelor's degree in Information Technology from SKIT and am currently 
 
 I am also an author of [Girl Who Murdered Arranged Marriage](https://www.amazon.in/Girl-Who-Murdered-Arranged-Marriage/dp/9374246465).
 
-Connect me on linkedin at [https://www.linkedin.com/in/ps2001/](https://www.linkedin.com/in/ps2001/).
+Connect me on Linkedin at [https://www.linkedin.com/in/ps2001/](https://www.linkedin.com/in/ps2001/).
 
 <mark>Try my Technical Writing Agent</mark> [https://huggingface.co/spaces/pankajsharmawriter/TechnicalWritingAgent](https://huggingface.co/spaces/pankajsharmawriter/TechnicalWritingAgent).
 
