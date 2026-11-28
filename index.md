@@ -51,4 +51,5 @@ For any query, contact me at **pankajsharmawriter@gmail.com**.
 -  [How to use SDLC](./sdlc.md)
 -  [Create a technical writing AI agent on Hugging Face without coding](./technicalwritingagent.md)
 -  [How to use Postman for API documentation](./apidocpostman.md)
+-  [How to use Claude Code as a Technical Writer](./claudecode.md)
   
