@@ -507,7 +507,7 @@ A pull request asks your team to review your changes and merge them into `main`.
 If a reviewer asks for changes, make the edits on the same branch in VS Code, and then run the following commands:
 
 ```powershell
-git add .
+git add gitcommands.md
 git commit -m "Address review feedback"
 git push
 ```
