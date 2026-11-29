@@ -52,4 +52,5 @@ For any query, contact me at **pankajsharmawriter@gmail.com**.
 -  [Create a technical writing AI agent on Hugging Face without coding](./technicalwritingagent.md)
 -  [How to use Postman for API documentation](./apidocpostman.md)
 -  [How to use Claude Code as a Technical Writer](./claudecode.md)
+-  [How to migrate from GitHub Desktop to Git commands as a technical writer](./gitcommands.md)
   
