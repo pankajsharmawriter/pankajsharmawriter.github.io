@@ -5,69 +5,61 @@ layout: default
 
 # How to migrate from GitHub Desktop to Git commands as a technical writer
 
-If you use GitHub Desktop for your docs-as-code workflow, you already know the core ideas: you clone a repository, work on a branch, commit your changes, and push them to GitHub. Many documentation teams expect writers to do the same work by using Git commands in a terminal. This article shows you how to move from GitHub Desktop to Git commands on Windows 11, one task at a time.
+## 1. Introduction
 
-In this article, you follow the same workflow that a technical writer follows on a real documentation project:
+### Why technical writers move from GitHub Desktop to Git commands
+
+GitHub Desktop is a friendly way to start working with Git. You select buttons, and the app runs Git commands for you. As you work on larger documentation projects, you need more control and a deeper understanding of what happens behind each button. Many documentation teams also expect writers to use Git commands in a terminal, because commands are the same on every computer, are easy to document, and are the way that developers work every day.
+
+When you move to Git commands, you don't learn a new workflow. You do the same tasks that you already do in GitHub Desktop: clone a repository, create a branch, commit, push, and create a pull request. The only difference is that you type the actions instead of selecting them.
+
+### What this article covers and who it is for
+
+This article is for technical writers who use GitHub Desktop in a docs-as-code workflow and want to start using Git commands. You follow one complete workflow from start to finish:
 
 1. Set up Git on your computer.
-2. Create a folder for your documentation work.
+2. Create a documentation folder by using commands.
 3. Clone the repository that your development team gives you.
 4. Create your own branch instead of working on `main`.
 5. Open the branch in Visual Studio Code (VS Code).
 6. Write your content in Markdown.
-7. Commit and push your changes.
+7. Commit your changes and push them to GitHub.
 8. Create a pull request (PR).
+9. Get the HTML output of your content.
+
+### Scope: Windows 11 only
 
 > [!NOTE]
-> This article is for Windows 11 only. All commands run in Windows PowerShell.
+> This article is for Windows 11 only. All commands run in Windows PowerShell. The article doesn't cover macOS, Linux, or Git Bash.
 
-## Contents
+## 2. Prerequisites
 
-- [How to migrate from GitHub Desktop to Git commands as a technical writer](#how-to-migrate-from-github-desktop-to-git-commands-as-a-technical-writer)
-  - [Contents](#contents)
-  - [Prerequisites](#prerequisites)
-  - [Compare GitHub Desktop actions with Git commands](#compare-github-desktop-actions-with-git-commands)
-  - [Set up Git on Windows 11](#set-up-git-on-windows-11)
-    - [Open PowerShell](#open-powershell)
-    - [Install Git for Windows](#install-git-for-windows)
-    - [Verify the installation](#verify-the-installation)
-    - [Configure your name and email address](#configure-your-name-and-email-address)
-    - [Authenticate with GitHub](#authenticate-with-github)
-  - [Create your documentation folder by using commands](#create-your-documentation-folder-by-using-commands)
-  - [Clone the repository](#clone-the-repository)
-  - [Create and switch to your own branch](#create-and-switch-to-your-own-branch)
-    - [Branch naming conventions](#branch-naming-conventions)
-  - [Open the branch in VS Code](#open-the-branch-in-vs-code)
-  - [Write your content in Markdown](#write-your-content-in-markdown)
-    - [Review your changes](#review-your-changes)
-  - [Commit your changes](#commit-your-changes)
-    - [Write a good commit message](#write-a-good-commit-message)
-  - [Push your changes to GitHub](#push-your-changes-to-github)
-  - [Create a pull request](#create-a-pull-request)
-    - [Update your pull request](#update-your-pull-request)
-    - [After the pull request is merged](#after-the-pull-request-is-merged)
-  - [Get the HTML output after you push](#get-the-html-output-after-you-push)
-  - [Git commands cheat sheet for technical writers](#git-commands-cheat-sheet-for-technical-writers)
-  - [Conclusion](#conclusion)
+### What your development team gives you
 
-## Prerequisites
+Before you start, your development team provides the following items:
 
-Before you begin, make sure that you have the following items:
+- The URL of the GitHub repository that contains the documentation files. This article uses the following repository as an example:
+
+  ```
+  https://github.com/pankajsharmawriter/pankajsharmawriter.github.io
+  ```
+
+- Access to the repository. The team adds you as a collaborator or gives you write access, so that you can push your branch.
+
+Replace the example URL with the URL of your own team's repository.
+
+### Tools you need
+
+Make sure that you have the following tools:
 
 - A computer that runs Windows 11.
-- A GitHub account.
-- Access to the GitHub repository that your development team shares with you. The team gives you the repository URL and adds you as a collaborator or gives you write access.
-- [VS Code](https://code.visualstudio.com/) installed on your computer.
+- A GitHub account. If you don't have one, create an account at [github.com](https://github.com).
+- Git for Windows. You install it in a later chapter.
+- [VS Code](https://code.visualstudio.com/).
 
-This article uses the following repository as an example:
+## 3. Understanding the mapping: GitHub Desktop vs Git commands
 
-```
-https://github.com/pankajsharmawriter/pankajsharmawriter.github.io
-```
-
-Replace this URL with the URL of your own team's repository.
-
-## Compare GitHub Desktop actions with Git commands
+### Side-by-side comparison
 
 Every action that you perform in GitHub Desktop has a matching Git command. The following table shows the actions that technical writers use most often.
 
@@ -83,8 +75,9 @@ Every action that you perform in GitHub Desktop has a matching Git command. The 
 | Get the latest changes from GitHub | **Fetch origin** or **Pull origin** | `git pull` |
 | See the commit history | **History** tab | `git log --oneline` |
 | Open the project in a code editor | **Open in Visual Studio Code** | `code .` |
+| Create a pull request | **Create pull request** | On github.com, select **Compare & pull request** |
 
-Here are the key terms that this article uses:
+### Key terms
 
 - **Repository**: A folder that contains your project files and the history of every change.
 - **Clone**: A copy of a remote repository on your computer.
@@ -93,9 +86,7 @@ Here are the key terms that this article uses:
 - **Push**: The action of sending your local commits to GitHub.
 - **Pull request (PR)**: A request to merge the changes from your branch into another branch, usually `main`.
 
-## Set up Git on Windows 11
-
-In this section, you install Git, check the installation, and tell Git who you are.
+## 4. Setting up Git on Windows 11
 
 ### Open PowerShell
 
@@ -152,44 +143,72 @@ git config --global --list
 
 Git for Windows includes Git Credential Manager. The first time that you push to GitHub, or clone a private repository, a browser window opens and asks you to sign in to GitHub. After you sign in, Git Credential Manager stores your credentials, and you don't need to sign in again for each command.
 
-## Create your documentation folder by using commands
+If the browser sign-in isn't available, use a personal access token instead:
 
-In GitHub Desktop, you choose a local path in a dialog box. With Git commands, you create the folder yourself. In this section, you create a folder named **MarkdownDocs** inside your **Documents** folder.
+1. On GitHub, select your profile picture, and then select **Settings**.
+2. Select **Developer settings** > **Personal access tokens**, and then create a token that has access to your repository.
+3. When Git prompts you for a password, paste the token.
 
-1. Go to your **Documents** folder:
+> [!NOTE]
+> GitHub doesn't accept your account password for Git commands. Use browser sign-in or a personal access token.
 
-   ```powershell
-   cd "$HOME\Documents"
-   ```
+## 5. Creating your documentation project folder by using commands
 
-   > [!NOTE]
-   > If OneDrive backs up your **Documents** folder, the path might be `$HOME\OneDrive\Documents`. To go to your **Documents** folder no matter where it's located, run `cd ([Environment]::GetFolderPath("MyDocuments"))`.
+In GitHub Desktop, you choose a local path in a dialog box. With Git commands, you create the folder yourself. In this chapter, you create a folder named **MarkdownDocs** inside your **Documents** folder.
 
-2. Create the **MarkdownDocs** folder:
+### Navigate to your Documents folder
 
-   ```powershell
-   mkdir MarkdownDocs
-   ```
+Run the following command:
 
-3. Go to the new folder:
+```powershell
+cd "$HOME\Documents"
+```
 
-   ```powershell
-   cd MarkdownDocs
-   ```
+> [!NOTE]
+> If OneDrive backs up your **Documents** folder, the path might be `$HOME\OneDrive\Documents`. To go to your **Documents** folder no matter where it's located, run `cd ([Environment]::GetFolderPath("MyDocuments"))`.
 
-4. Confirm your current location:
+To confirm your current location, run the following command:
 
-   ```powershell
-   pwd
-   ```
+```powershell
+pwd
+```
 
-   The command returns the full path, for example `C:\Users\<your-user-name>\Documents\MarkdownDocs`.
+### Create the MarkdownDocs folder
 
-## Clone the repository
+Run the following commands:
 
-When you clone a repository, Git creates a new folder for the repository inside your current folder. Because you're in **MarkdownDocs**, the cloned repository is saved inside **MarkdownDocs**.
+```powershell
+mkdir MarkdownDocs
+cd MarkdownDocs
+```
 
-1. Run the following command, and replace the URL with the URL that your development team gave you:
+### Verify the folder
+
+Run the following command:
+
+```powershell
+pwd
+```
+
+The command returns the full path, for example:
+
+```output
+C:\Users\<your-user-name>\Documents\MarkdownDocs
+```
+
+To list the contents of the current folder, run `dir`. The folder is empty now.
+
+## 6. Cloning the repository
+
+### Get the repository URL
+
+Your development team gives you the repository URL. If you have access to the repository, you can also copy the URL yourself. On the repository page on GitHub, select **Code**, and then copy the HTTPS URL.
+
+### Run git clone
+
+When you clone a repository, Git creates a new folder for the repository inside your current folder. Because you're in **MarkdownDocs**, Git saves the cloned repository inside **MarkdownDocs**.
+
+1. Run the following command. Replace the URL with the URL that your development team gave you.
 
    ```powershell
    git clone https://github.com/pankajsharmawriter/pankajsharmawriter.github.io
@@ -201,48 +220,78 @@ When you clone a repository, Git creates a new folder for the repository inside 
    cd pankajsharmawriter.github.io
    ```
 
-3. List the files in the repository:
+### Explore the cloned folder structure
 
-   ```powershell
-   dir
-   ```
+To list the files and folders in the repository, run the following command:
 
-The full path to your repository is now `C:\Users\<your-user-name>\Documents\MarkdownDocs\pankajsharmawriter.github.io`.
+```powershell
+dir
+```
 
-> [!NOTE]
-> In GitHub Desktop, a clone appears in the repository list automatically. With Git commands, you always need to go to the repository folder (`cd`) before you run other Git commands. Git commands work only inside a repository folder.
+To include hidden items, run the following command:
 
-## Create and switch to your own branch
+```powershell
+dir -Force
+```
 
-When you clone a repository, you start on the `main` branch. Don't make changes directly on `main`. Instead, create a branch for your work. A branch keeps your edits separate until a reviewer approves them.
+The hidden `.git` folder contains the history and settings of your repository. Don't edit or delete it.
 
-1. Check which branch you're on:
+The full path to your repository is now:
 
-   ```powershell
-   git status
-   ```
+```output
+C:\Users\<your-user-name>\Documents\MarkdownDocs\pankajsharmawriter.github.io
+```
 
-   The first line of the output shows the current branch, for example `On branch main`.
+### What changes compared to cloning in GitHub Desktop
 
-2. Create a branch and switch to it in one step:
+- In GitHub Desktop, the cloned repository appears in the repository list automatically. With Git commands, you must go to the repository folder (`cd`) before you run other Git commands. Git commands work only inside a repository folder.
+- In GitHub Desktop, you select the local path in a dialog box. With Git commands, the clone is saved in the folder where you run the command.
+- In GitHub Desktop, you see the current branch at the top of the window. With Git commands, you run `git status` or `git branch` to check it.
 
-   ```powershell
-   git switch -c docs/git-migration-article
-   ```
+## 7. Creating and switching to your own branch
 
-   The command returns the following message:
+### Why technical writers shouldn't work on main
 
-   ```output
-   Switched to a new branch 'docs/git-migration-article'
-   ```
+When you clone a repository, you start on the `main` branch. The `main` branch contains the reviewed, approved content. If you edit `main` directly, you risk publishing unreviewed changes and creating conflicts with your teammates. Instead, create a branch for your work. A branch keeps your edits separate until a reviewer approves them.
 
-3. Confirm the branch:
+### Check the current branch
 
-   ```powershell
-   git branch
-   ```
+Run the following command:
 
-   An asterisk (`*`) appears next to the branch that you're on.
+```powershell
+git status
+```
+
+The first line of the output shows the current branch:
+
+```output
+On branch main
+Your branch is up to date with 'origin/main'.
+```
+
+To list all local branches, run the following command:
+
+```powershell
+git branch
+```
+
+An asterisk (`*`) appears next to the branch that you're on.
+
+### Create and switch to a new branch
+
+Run the following command to create a branch and switch to it in one step:
+
+```powershell
+git switch -c docs/git-migration-article
+```
+
+The command returns the following message:
+
+```output
+Switched to a new branch 'docs/git-migration-article'
+```
+
+To confirm the branch, run `git branch` again. The asterisk now appears next to `docs/git-migration-article`.
 
 ### Branch naming conventions
 
@@ -254,7 +303,9 @@ Use short, lowercase names with hyphens, and add a prefix that describes the typ
 
 Ask your team whether they use a specific naming convention.
 
-## Open the branch in VS Code
+## 8. Opening the branch in VS Code
+
+### Launch VS Code from the command line
 
 VS Code doesn't open a branch directly. It opens a folder, and the folder shows whichever branch is currently checked out. So the order of your steps matters: switch to your branch first, and then open VS Code from the repository folder.
 
@@ -274,14 +325,38 @@ VS Code doesn't open a branch directly. It opens a folder, and the folder shows 
 
    The period (`.`) means the current folder.
 
-3. In VS Code, look at the lower-left corner of the status bar. It shows the name of the active branch, `docs/git-migration-article`. If it shows `main`, you opened the repository before you switched branches. Run `git switch docs/git-migration-article` in the VS Code terminal (**Terminal** > **New Terminal**) to fix it.
-
 > [!TIP]
 > If `code .` isn't recognized, reinstall VS Code, and make sure that **Add to PATH** is selected during setup. Then close and reopen PowerShell.
 
-## Write your content in Markdown
+### Confirm the active branch in the VS Code status bar
 
-Now you can create or edit content. VS Code shows every file that you change in the **Source Control** view, the same way that the **Changes** tab works in GitHub Desktop.
+In VS Code, look at the lower-left corner of the status bar. It shows the name of the active branch, `docs/git-migration-article`.
+
+If the status bar shows `main`, you opened the repository before you switched branches. To fix it, open the terminal in VS Code (**Terminal** > **New Terminal**), and then run the following command:
+
+```powershell
+git switch docs/git-migration-article
+```
+
+### Recommended extensions for Markdown writing
+
+Install the following extensions to make Markdown writing easier. In the VS Code terminal, run:
+
+```powershell
+code --install-extension yzhang.markdown-all-in-one
+code --install-extension DavidAnson.vscode-markdownlint
+code --install-extension streetsidesoftware.code-spell-checker
+```
+
+| Extension | What it does |
+|---|---|
+| Markdown All in One | Adds keyboard shortcuts, a table of contents generator, and list editing |
+| markdownlint | Highlights Markdown formatting problems |
+| Code Spell Checker | Finds spelling mistakes in your content |
+
+## 9. Writing your content in Markdown
+
+### Create or edit a Markdown file
 
 1. Create a new Markdown file. In PowerShell, run:
 
@@ -291,25 +366,28 @@ Now you can create or edit content. VS Code shows every file that you change in 
 
    Or, in VS Code, select **New File** in the **Explorer** pane.
 
-2. Open the file, and then write your content:
+2. Open the file in VS Code:
 
    ```powershell
    code git-migration-article.md
    ```
 
-3. To preview your Markdown, press **Ctrl**+**Shift**+**V**. To open the preview next to your file, press **Ctrl**+**K**, and then press **V**.
+3. Write your content, and then save the file by pressing **Ctrl**+**S**.
 
-4. Save your file by pressing **Ctrl**+**S**.
+### Preview Markdown in VS Code
 
-### Review your changes
+- To open a preview, press **Ctrl**+**Shift**+**V**.
+- To open the preview next to your file, press **Ctrl**+**K**, and then press **V**.
 
-Before you commit, review what changed. Run the following commands in PowerShell:
+### View your changes with git status and git diff
+
+Before you commit, review what changed. Run the following command:
 
 ```powershell
 git status
 ```
 
-The command lists new, modified, and deleted files. To see the exact lines that changed in files that Git already tracks, run:
+The command lists new, modified, and deleted files. To see the exact lines that changed in files that Git already tracks, run the following command:
 
 ```powershell
 git diff
@@ -318,64 +396,82 @@ git diff
 > [!NOTE]
 > The `git diff` command doesn't show new files that Git doesn't track yet. Use `git status` to confirm that Git sees your new file.
 
-## Commit your changes
+VS Code also shows your changes in the **Source Control** view, which works like the **Changes** tab in GitHub Desktop.
+
+## 10. Committing your changes
 
 A commit saves a snapshot of your work on your computer. In GitHub Desktop, you select files and then select **Commit**. With Git commands, you perform two steps: stage your files, and then commit them.
 
-1. Stage your file:
+### Stage your files
 
-   ```powershell
-   git add git-migration-article.md
-   ```
+Run the following command to stage one file:
 
-   To stage all changed files, run `git add .` instead.
+```powershell
+git add git-migration-article.md
+```
 
-2. Commit your changes with a clear message:
+To stage all changed files, run the following command:
 
-   ```powershell
-   git commit -m "Add article on migrating from GitHub Desktop to Git commands"
-   ```
+```powershell
+git add .
+```
 
-3. Review your commit history:
-
-   ```powershell
-   git log --oneline
-   ```
-
-   Your new commit appears at the top of the list.
-
-### Write a good commit message
+### Write a clear commit message
 
 - Start with a verb in the imperative mood, such as "Add," "Update," or "Fix."
 - Keep the message under 72 characters.
 - Describe what changed and why, not how.
 
-## Push your changes to GitHub
+### Commit your changes
+
+Run the following command:
+
+```powershell
+git commit -m "Add article on migrating from GitHub Desktop to Git commands"
+```
+
+### Review your commit history
+
+Run the following command:
+
+```powershell
+git log --oneline
+```
+
+Your new commit appears at the top of the list.
+
+## 11. Pushing your changes to GitHub
 
 Your commit exists only on your computer until you push it. The first time that you push a new branch, you must tell Git where to send it.
 
-1. Push your branch to GitHub:
+### Push a new branch for the first time
 
-   ```powershell
-   git push -u origin docs/git-migration-article
-   ```
+Run the following command:
 
-   If a browser window opens, sign in to GitHub.
+```powershell
+git push -u origin docs/git-migration-article
+```
 
-2. Confirm that the push succeeded. The output ends with a message similar to the following one:
+If a browser window opens, sign in to GitHub. The output ends with a message similar to the following one:
 
-   ```output
-   branch 'docs/git-migration-article' set up to track 'origin/docs/git-migration-article'.
-   ```
-
-3. In your browser, go to your repository on GitHub. Select the branch dropdown list, and verify that your branch appears in the list.
+```output
+branch 'docs/git-migration-article' set up to track 'origin/docs/git-migration-article'.
+```
 
 > [!NOTE]
 > The `-u` option links your local branch to the branch on GitHub. After the first push, you can run `git push` without any extra options.
 
-## Create a pull request
+### Verify the branch on GitHub
+
+1. In your browser, go to your repository on GitHub.
+2. Select the branch dropdown list.
+3. Verify that `docs/git-migration-article` appears in the list.
+
+## 12. Creating a pull request
 
 A pull request asks your team to review your changes and merge them into `main`. You create a pull request on GitHub, not in PowerShell.
+
+### Open a pull request from your branch
 
 1. In your browser, go to your repository on GitHub:
 
@@ -391,18 +487,22 @@ A pull request asks your team to review your changes and merge them into `main`.
    - For **base**, select `main`.
    - For **compare**, select `docs/git-migration-article`.
 
-4. In the **Add a title** box, enter a short title that describes your change. For example: `Add article on migrating from GitHub Desktop to Git commands`.
+### Write a useful PR title and description
 
-5. In the **Add a description** box, describe what you changed, why you changed it, and anything that the reviewer needs to check.
+1. In the **Add a title** box, enter a short title that describes your change. For example: `Add article on migrating from GitHub Desktop to Git commands`.
 
-6. (Optional) In the right pane, select **Reviewers** to request a review from a teammate. You can also add labels or assignees.
+2. In the **Add a description** box, describe what you changed, why you changed it, and anything that the reviewer needs to check.
 
-7. Select **Create pull request**.
+### Request reviewers and create the pull request
+
+1. (Optional) In the right pane, select **Reviewers** to request a review from a teammate. You can also add labels or assignees.
+
+2. Select **Create pull request**.
 
 > [!TIP]
 > To open a pull request that isn't ready for review, select the arrow next to **Create pull request**, and then select **Create draft pull request**.
 
-### Update your pull request
+### Respond to feedback and push follow-up commits
 
 If a reviewer asks for changes, make the edits on the same branch in VS Code, and then run the following commands:
 
@@ -423,36 +523,43 @@ git switch main
 git pull
 ```
 
-To delete your local branch, run:
+To delete your local branch, run the following command:
 
 ```powershell
 git branch -d docs/git-migration-article
 ```
 
-## Get the HTML output after you push
+## 13. Getting the HTML output after you push
 
-Documentation teams often convert Markdown files to HTML automatically. This process runs on a server, not on your computer, so you don't need to build the HTML yourself.
+### How automated publishing pipelines typically work
 
-On some teams, the process works like this:
+Documentation teams often convert Markdown files to HTML automatically. This process runs on a server, not on your computer, so you don't need to build the HTML yourself. A typical build and preview process works like this:
 
 1. You push your changes to GitHub.
 2. An automated process builds your Markdown files into HTML pages.
 3. You receive an email that contains a link to the HTML output.
 4. You open the link to preview how your content looks.
 
+The email arrives automatically after you push your changes. You don't need to run any extra command.
+
+### How to find out how your team generates the output
+
 The way that your team generates and delivers the HTML output depends on how your developers set up the process. Ask your development team the following questions:
 
 - Does a push to a branch start an HTML build automatically?
 - Where do I find the HTML link: in an email, in the pull request, or somewhere else?
 - Does the HTML build run for every branch, or only after a pull request is created?
+- Who do I contact if the build fails or the email doesn't arrive?
 
-## Git commands cheat sheet for technical writers
+## 14. Git commands cheat sheet for technical writers
 
 | Task | Command |
 |---|---|
 | Check the Git version | `git --version` |
 | Set your name | `git config --global user.name "Your Name"` |
 | Set your email address | `git config --global user.email "you@example.com"` |
+| Go to a folder | `cd <folder-path>` |
+| Create a folder | `mkdir <folder-name>` |
 | Clone a repository | `git clone <repository-url>` |
 | Check the current status | `git status` |
 | List branches | `git branch` |
@@ -467,7 +574,8 @@ The way that your team generates and delivers the HTML output depends on how you
 | Push later commits | `git push` |
 | Get the latest changes | `git pull` |
 | View commit history | `git log --oneline` |
+| Delete a merged local branch | `git branch -d <branch-name>` |
 
-## Conclusion
+## 15. Conclusion
 
 Git commands give you full control over every step of your documentation workflow, while GitHub Desktop hides many of those steps behind buttons. When you use Git commands, you understand exactly what happens when you clone, branch, commit, and push, so you can solve problems faster. Git commands also work the same way in any terminal, which prepares you for the command-line tools that most development teams use. Commands are repeatable and easy to document, so you can write accurate procedures for other writers and developers. By moving to Git commands, you collaborate more confidently with engineers and build the skills that docs-as-code teams expect.
