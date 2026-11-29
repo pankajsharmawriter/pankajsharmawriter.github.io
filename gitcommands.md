@@ -514,6 +514,19 @@ git push
 
 GitHub adds the new commits to the existing pull request automatically.
 
+### Merge the pull request
+
+Your changes appear in the published output only after they're merged into `main`. After a reviewer approves your pull request, merge it:
+
+1. On the pull request page, select **Merge pull request**.
+2. Select **Confirm merge**.
+
+> [!NOTE]
+> On a team repository, a reviewer usually merges the pull request, or your team's rules decide who can merge. In your own personal repository, you can merge your own pull request.
+
+
+
+
 ### After the pull request is merged
 
 After your team merges the pull request, return to `main` and get the latest changes:
