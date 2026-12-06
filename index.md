@@ -28,10 +28,6 @@ Connect me on Linkedin at [https://www.linkedin.com/in/ps2001/](https://www.link
 
 For any query, contact me at **pankajsharmawriter@gmail.com**.
 
-
-For any query, contact me at **pankajsharmawriter@gmail.com**.
-
-
 ## My Documentation Pages
 
 -  [Documentation development life cycle](./ddlc)
