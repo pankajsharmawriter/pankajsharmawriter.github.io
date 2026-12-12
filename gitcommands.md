@@ -507,7 +507,7 @@ A pull request asks your team to review your changes and merge them into `main`.
 If a reviewer asks for changes, make the edits on the same branch in VS Code, and then run the following commands:
 
 ```powershell
-git add .
+git add gitcommands.md
 git commit -m "Address review feedback"
 git push
 ```
@@ -593,6 +593,7 @@ The way that your team generates and delivers the HTML output depends on how you
 
 Git commands give you full control over every step of your documentation workflow, while GitHub Desktop hides many of those steps behind buttons. When you use Git commands, you understand exactly what happens when you clone, branch, commit, and push, so you can solve problems faster. Git commands also work the same way in any terminal, which prepares you for the command-line tools that most development teams use. Commands are repeatable and easy to document, so you can write accurate procedures for other writers and developers. By moving to Git commands, you collaborate more confidently with engineers and build the skills that docs-as-code teams expect.
 
+Written by - Pankaj Sharma
 For any query, contact me at **pankajsharmawriter@gmail.com**.
 
 ## Reference
