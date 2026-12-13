@@ -542,7 +542,45 @@ To delete your local branch, run the following command:
 git branch -d docs/git-migration-article
 ```
 
-## 13. Getting the HTML output after you push
+## 13. Create a pull request with GitHub CLI
+
+Pushing a branch with `git push` uploads your commits, but it doesn't create a pull request. If a pull request is already open for that branch, your new commits are added to it. Otherwise, you need to create one. GitHub CLI (`gh`) is a command-line tool that lets you work with GitHub features, such as pull requests, without leaving VS Code.
+
+To install GitHub CLI on Windows, run this command in the VS Code terminal:
+
+```terminal
+winget install --id GitHub.cli
+```
+
+Close all VS Code windows, open VS Code again, and then check that GitHub CLI is installed:
+
+```terminal
+gh --version
+```
+
+Next, sign in to your GitHub account:
+
+```terminal
+gh auth login
+```
+
+Select **GitHub.com**, **HTTPS**, and then **Login with a web browser**. If you're asked to authenticate Git with your GitHub credentials, select **Yes**. Copy the one-time code from the terminal, enter it in the browser, and then authorize GitHub CLI.
+
+Check that you're signed in:
+
+```terminal
+gh auth status
+```
+
+Finally, make sure you're on the branch you pushed, and then create the pull request:
+
+```terminal
+gh pr create --base main --fill
+```
+
+The `--base main` option sets the branch you want to merge into, and `--fill` uses your commit information for the title and description. Open the link shown in the terminal to review and merge the pull request.
+
+## 14. Getting the HTML output after you push
 
 ### How automated publishing pipelines typically work
 
@@ -564,7 +602,7 @@ The way that your team generates and delivers the HTML output depends on how you
 - Does the HTML build run for every branch, or only after a pull request is created?
 - Who do I contact if the build fails or the email doesn't arrive?
 
-## 14. Git commands cheat sheet for technical writers
+## 15. Git commands cheat sheet for technical writers
 
 | Task | Command |
 |---|---|
@@ -589,7 +627,7 @@ The way that your team generates and delivers the HTML output depends on how you
 | View commit history | `git log --oneline` |
 | Delete a merged local branch | `git branch -d <branch-name>` |
 
-## 15. Conclusion
+## 16. Conclusion
 
 Git commands give you full control over every step of your documentation workflow, while GitHub Desktop hides many of those steps behind buttons. When you use Git commands, you understand exactly what happens when you clone, branch, commit, and push, so you can solve problems faster. Git commands also work the same way in any terminal, which prepares you for the command-line tools that most development teams use. Commands are repeatable and easy to document, so you can write accurate procedures for other writers and developers. By moving to Git commands, you collaborate more confidently with engineers and build the skills that docs-as-code teams expect.
 
