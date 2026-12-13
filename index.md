@@ -53,4 +53,5 @@ For any query, contact me at **pankajsharmawriter@gmail.com**.
 -  [How to use Claude Code as a Technical Writer](./claudecode.md)
 -  [How to migrate from GitHub Desktop to Git commands as a technical writer](./gitcommands.md)
 -  [How to use JIRA as a Technical Writer](./jira.md)
+-  [How to document a REST API with OpenAPI and Swagger](./openapi.md)
   
