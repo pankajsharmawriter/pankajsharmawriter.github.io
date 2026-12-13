@@ -3,9 +3,9 @@ title: How to use JIRA as a Technical Writer
 layout: default
 ---
 
-# How to use JIRA as a Technical Writer
+# How to use Jira as a technical writer
 
-Jira helps you see what your product team is building, plan your documentation, and show your progress. This article explains how to use Jira in your daily work as a technical writer.
+Jira helps you learn what your product team is building, plan your documentation, and show your progress. This article takes you from your first sign-in to a completed documentation task.
 
 ## Introduction
 
@@ -15,155 +15,375 @@ Jira is a work management tool from Atlassian. Software teams use it to plan, as
 
 ### Why technical writers use Jira
 
-Jira helps you:
+With Jira, you can:
 
 - Learn about new features and changes early.
-- Find subject matter experts (SMEs) for each feature.
+- Find the subject matter experts (SMEs) for each feature.
 - Plan documentation alongside development.
 - Show your team what you're working on.
-- Collect information for release notes.
+- Keep a record of reviews and decisions.
+
+### Who this article is for
+
+This article is for technical writers who are new to Jira Cloud. It uses one example throughout: documenting a new **report export** feature.
+
+> [!NOTE]
+> Screens, field names, and options can differ, depending on your team's setup and your permissions.
 
 ## Before you begin
 
-Ask your Jira administrator for access to your team's site and spaces. Your permissions and your team's setup control which options you see.
+### Access and permissions
 
-Learn these key terms:
+Ask your Jira administrator for:
+
+- An invitation to your organization's Jira site.
+- Access to your team's space.
+- Permission to create, edit, assign, and move work items.
+
+### Key terms
 
 | Term | Meaning |
 |---|---|
 | Space | A container for a team's work. Jira formerly called it a *project*. |
 | Work item | A single piece of work. Jira formerly called it an *issue*. |
 | Board | A visual view of work items, arranged by status. |
-| Sprint | A short, fixed period in which a team completes planned work. |
 | Backlog | A prioritized list of work that the team plans to do. |
+| Sprint | A short, fixed period in which a team completes planned work. |
 
-## Understand work item types
-
-Teams often use the following types. Your team might use different names.
-
-| Type | Purpose | Documentation example |
-|---|---|---|
-| Epic | A large body of work | Document the new reporting module |
-| Story | A feature from the user's point of view | As a user, I want to export reports |
-| Task | A specific activity | Write the export how-to article |
-| Bug | A problem to fix | A setup step is incorrect |
-| Subtask | A smaller part of a work item | Capture screenshots |
-
-## Find documentation work
-
-### Read stories and acceptance criteria
-
-Open the developer's story and review:
-
-- The description, to learn what's changing and why.
-- The acceptance criteria, to learn how the feature should behave.
-- The comments and attachments, to find decisions and designs.
-- The assignee, to find out whom to ask.
-
-### Search with filters and JQL
-
-Use basic filters to search by space, type, status, or assignee. For more precise results, use Jira Query Language (JQL).
-
-To find your open work, enter the following query:
+### How work items relate
 
 ```text
-assignee = currentUser() AND statusCategory != Done
+Epic: Report export
+├── Story: Export a report as a CSV file
+│   ├── Subtask: Capture screenshots
+│   └── Subtask: Get SME review
+└── Task: Write the report export how-to article
 ```
 
-To find work that has the `documentation` label, enter this query:
+- An **epic** is a large body of work.
+- A **story** describes a feature from the user's point of view.
+- A **task** is a specific activity.
+- A **subtask** is a smaller part of a story or task.
 
-```text
-labels = documentation ORDER BY updated DESC
-```
+Stories and tasks usually sit at the same level, directly under an epic.
 
-Save the searches that you use often as filters.
+## Open Jira for the first time
 
-### Watch work items
+### Accept the invitation and sign in
 
-Select the watch (eye) icon on a work item that affects your content. Jira can then notify you about updates, based on your notification settings.
+1. Open the invitation email from Atlassian or your administrator.
+2. Select the link to join the site.
+3. Create an Atlassian account, or sign in with your work account.
+4. Bookmark your site address. It usually looks like `https://your-company.atlassian.net`.
 
-## Create a documentation task
+### Tour the home screen
 
-1. Select **Create**.
-2. Select your space, and then select **Task** as the work type.
-3. Enter a clear summary, such as *Write how-to article for report export*.
-4. In the description, add the audience, scope, deliverables, SMEs, and definition of done.
-5. Set the assignee, priority, labels, and due date.
-6. Select **Create**.
-7. Open the task, and link it to the related story or epic.
+| Area | What you use it for |
+|---|---|
+| **For you** | See work that's relevant to you and items you viewed recently. |
+| **Spaces** | Open your team's spaces. |
+| **Filters** | Run and save searches. |
+| **Dashboards** | View charts and summaries. |
+| **Search** | Find work items, spaces, boards, and people. |
+| **Create** | Create a work item. |
+
+### Open your team's space
+
+1. In the sidebar, select **Spaces**.
+2. Select your team's space. This article uses a space with the key `DOC`.
+3. Select **Board** to see work by status.
+4. Select **Backlog** to see planned work and sprints.
 
 > [!TIP]
-> Start each summary with a verb, such as *Write*, *Update*, or *Review*.
+> Star your team's space so that you can find it quickly.
+
+## Create an epic
+
+Check with your product owner before you create an epic. One might already exist for the feature.
+
+1. Select **Create**. You can also press **C**.
+2. In **Space**, select your space.
+3. In **Work type**, select **Epic**.
+4. In **Summary**, enter `Report export`.
+5. In **Description**, enter the goal:
+
+   ```text
+   Help users export reports and use the data outside the product.
+   This epic covers the feature and its documentation.
+   ```
+
+6. Select **Create**.
+
+Jira assigns a unique key to the epic, such as `DOC-1`.
+
+## Create a story
+
+1. Select **Create**.
+2. In **Space**, select your space.
+3. In **Work type**, select **Story**.
+4. In **Summary**, enter `Export a report as a CSV file`.
+
+### Link the story to an epic
+
+In the **Parent** field, select the **Report export** epic.
+
+### Write the user story and acceptance criteria
+
+A user story states who needs something, what they need, and why. Acceptance criteria state the conditions that the finished feature must meet.
+
+In **Description**, enter:
+
+```text
+User story
+As a report viewer, I want to export a report as a CSV file,
+so that I can analyze the data in a spreadsheet.
+
+Acceptance criteria
+- The report page has an Export button.
+- The user can download the report as a CSV file.
+- The file includes the column headings.
+- The user sees an error message if the export fails.
+```
+
+Select **Create**.
+
+## Create a task and subtasks
+
+### Create a task
+
+1. Select **Create**.
+2. In **Work type**, select **Task**.
+3. In **Summary**, enter `Write the report export how-to article`.
+4. In **Parent**, select the **Report export** epic.
+5. Add a description. For a template, see [Write a clear description](#write-a-clear-description).
+6. Select **Create**.
+
+### Create subtasks
+
+1. Open the task.
+2. Select the option to add a subtask. You might find it under the **+** button.
+3. Enter a summary, and then press **Enter**.
+4. Repeat for each step, for example:
+   - Interview the SME
+   - Write the first draft
+   - Capture screenshots
+   - Get the technical review
+   - Publish the article
+
+## Write a clear description
+
+A good description lets a teammate understand the work without asking you.
+
+### Description template for documentation work
+
+```text
+Goal:
+Help report viewers export a report as a CSV file.
+
+Audience:
+Report viewers who are new to the product.
+
+Scope:
+Included: Export steps, file format, and error messages.
+Not included: Scheduled exports.
+
+Deliverables:
+One how-to article with screenshots.
+
+SMEs:
+Developer: <name>
+Product owner: <name>
+
+Sources:
+Story link, design link, and test environment.
+
+Definition of done:
+- The SME approves the technical content.
+- The editorial review is complete.
+- The article is published and linked to this task.
+```
+
+### Format text and add links, images, and tables
+
+1. Open the work item, and select the **Description** field.
+2. Use the editor toolbar to add headings, lists, links, tables, or images. You can also enter `/` to see the available elements.
+3. To mention a teammate, enter **@** and their name.
+4. Select **Save**.
+
+## Complete the other fields
+
+Open the work item to fill in its fields. If you don't see a field, ask your Jira administrator.
+
+### Summary, status, and priority
+
+| Field | What to enter | Example |
+|---|---|---|
+| **Summary** | A short title that starts with a verb | `Write the report export how-to article` |
+| **Status** | The current stage of the work | **To Do** |
+| **Priority** | How urgent the work is | **High** |
+
+### Assignee and reporter
+
+- **Assignee:** The person who does the work.
+- **Reporter:** The person who raised the work. Jira usually fills in your name when you create an item.
+
+### Parent, labels, and components
+
+- **Parent:** The epic for a story or task.
+- **Labels:** Keywords that help you search, such as `documentation`.
+- **Components:** Parts of the product, such as `Reporting`.
+
+### Sprint, fix versions, and dates
+
+- **Sprint:** The sprint in which you plan to do the work.
+- **Fix versions:** The release that includes the work, such as `2.5`.
+- **Start date:** The day you plan to begin.
+- **Due date:** The day the work must be complete.
+
+### Attachments and linked work items
+
+To attach a file, drag it onto the work item. Don't attach files that contain passwords or private customer data.
+
+To link your task to the story:
+
+1. Open the task.
+2. Select the option to link a work item.
+3. Select a relationship, such as **relates to** or **is blocked by**.
+4. Search for the story, select it, and then select **Link**.
+
+## Assign work and add watchers
+
+### Assign a work item to yourself
+
+1. Open the work item.
+2. Select the **Assignee** field.
+3. Select your name, or select **Assign to me** if you see it.
+
+### Add watchers
+
+*Watchers* are people who follow a work item and can receive notifications about it.
+
+1. Open the work item.
+2. Select the watch (eye) icon.
+3. To follow the item yourself, select the option to start watching.
+4. To add someone else, search for their name and select it.
+
+> [!NOTE]
+> Adding other people as watchers requires permission. Adding a watcher doesn't give that person access to a restricted item.
+
+### Mention teammates in comments
+
+In the **Comments** area, enter **@** followed by the person's name:
+
+```text
+@Priya Can you confirm the maximum number of rows in an export?
+```
+
+## Assign story points
+
+### What story points are
+
+*Story points* are a relative measure of effort. They reflect the size, complexity, and uncertainty of work. They aren't the same as hours.
+
+Many teams use the sequence 1, 2, 3, 5, 8, and 13.
+
+### Estimate documentation work
+
+The following values are examples. Agree on a scale with your team.
+
+| Points | Documentation work |
+|---|---|
+| 1 | Fix a typo or update one step. |
+| 2 | Update an article and one screenshot. |
+| 3 | Write a short how-to article with a known process. |
+| 5 | Write a new how-to article that needs SME interviews and testing. |
+| 8 | Document a complex feature in several articles. |
+| 13 | Too large. Split the work into smaller items. |
+
+For the report export article, 5 points is a reasonable estimate.
+
+### Add story points to a work item
+
+1. Open the work item.
+2. Find **Story points** or **Story point estimate**. The name depends on the type of space.
+3. Enter `5`.
+4. Press **Enter** to save.
+
+If the field is missing, ask your space administrator to turn on estimation or add the field.
 
 ## Track your work
 
-Move each task across the board as you work. A typical workflow looks like this:
+### Add work to a sprint
+
+1. Open **Backlog**.
+2. Drag your work item into the planned sprint.
+
+Agree on changes to an active sprint with your team.
+
+### Move work items across the board
+
+1. Open **Board**.
+2. Drag your item to the next column as the work progresses.
 
 | Status | What you do |
 |---|---|
-| To Do | Plan the content and identify SMEs. |
-| In Progress | Research and write the draft. |
-| In Review | Collect feedback from SMEs and editors. |
-| Done | Publish the content and add the link to the task. |
+| **To Do** | Plan the content and identify SMEs. |
+| **In Progress** | Research and write the draft. |
+| **In Review** | Collect feedback from SMEs and editors. |
+| **Done** | Publish the content and add the link to the item. |
 
-Use comments to record decisions. To ask for a review, enter **@** followed by the reviewer's name, and include a link to your draft.
+Your team's status names might differ.
 
-## Work in an Agile team
+### Add comments and log time
 
-Agile meetings help you plan documentation with the rest of the team:
-
-- **Sprint planning:** Identify stories that need documentation.
-- **Daily stand-up:** Share your progress and any blockers.
-- **Retrospective:** Suggest ways to improve reviews and handoffs.
-
-To estimate documentation effort, consider the feature's complexity, the number of articles, SME availability, screenshots, and review time.
-
-## Plan release notes
-
-If your team uses the **Fix versions** field, you can find the completed work for a release. Replace `2.5` with your version name:
+Use comments to record progress, decisions, and blockers:
 
 ```text
-fixVersion = "2.5" AND statusCategory = Done
+First draft is ready for technical review: <draft link>
+Please share feedback by Friday.
 ```
 
-Review the results, remove internal-only changes, and rewrite technical summaries for your users. For example:
+If your team tracks time:
 
-- **Work item summary:** Fix null error in export service
-- **Release note:** You can now export reports that contain empty fields.
+1. Open the work item.
+2. Select **Log work** from the more actions (**...**) menu, or select the time tracking field.
+3. Enter the time spent, such as `2h 30m`.
+4. Add a short note, and then save.
 
-Confirm each change with the developer before you publish.
+## Find work with search, filters, and JQL
 
-## Connect Jira with other tools
+Use **Search** to find a work item by its key or words in its summary. To narrow the results, filter by space, work type, status, or assignee.
 
-### Confluence
+Jira Query Language (JQL) gives you more precise results. Open the work item search from **Filters**, and then switch to **JQL**.
 
-Use Confluence to draft plans and content, and then link each page to its Jira work item. Reviewers can move between the task and the draft easily.
+| To find | Query |
+|---|---|
+| Your open work | `assignee = currentUser() AND statusCategory != Done` |
+| Documentation work | `labels = documentation ORDER BY updated DESC` |
+| Items you watch | `watcher = currentUser()` |
+| Items under an epic | `parent = DOC-1` |
+| Your work in open sprints | `assignee = currentUser() AND sprint in openSprints()` |
 
-### GitHub
-
-If your administrator connects GitHub to Jira, include the work item key in your branch name, commit message, and pull request title. Jira then shows the related development activity on the work item.
-
-In the following example, replace `DOC-123` with your work item key:
-
-```bash
-git switch -c docs/DOC-123-export-article
-git commit -m "DOC-123 Add report export article"
-git push -u origin docs/DOC-123-export-article
-```
+To reuse a query, save it as a filter and give it a clear name.
 
 ## Best practices and common mistakes
 
 | Do | Avoid |
 |---|---|
-| Create documentation tasks during planning. | Waiting until the release is complete. |
-| Link each task to its feature. | Creating tasks without context. |
-| Update the status as work changes. | Leaving old tasks in progress. |
-| Record decisions in comments. | Keeping decisions only in chat or email. |
+| Create documentation work during planning. | Waiting until the feature is released. |
+| Link your task to its epic and story. | Creating tasks without context. |
+| Write a definition of done. | Leaving the expected result unclear. |
+| Update the status when the work changes. | Leaving old items in progress. |
 | Include review time in estimates. | Estimating only writing time. |
+| Record decisions in comments. | Keeping decisions only in chat or email. |
 
 ## Conclusion
 
-Jira connects your documentation to the product work behind it. Start by finding your open work, creating one well-defined task, and linking it to a feature. As you build the habit, you can plan earlier, collaborate with developers, and publish on time.
+You've learned how to open Jira and create epics, stories, tasks, and subtasks.
+You can now write clear descriptions, assign work, add watchers, and estimate effort with story points.
+You also know how to track progress and find work with filters and JQL.
+Start with one documentation task, and update it as you work.
+With practice, Jira helps you plan earlier, work closely with your team, and publish on time.
 
 For any query, contact me at **pankajsharmawriter@gmail.com**.
 
