@@ -3,10 +3,6 @@ title: How to document a REST API with OpenAPI and Swagger
 layout: default
 ---
 
----
-title: How to document a REST API with OpenAPI and Swagger
----
-
 # How to document a REST API with OpenAPI and Swagger
 
 ## Introduction
