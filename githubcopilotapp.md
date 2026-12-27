@@ -4,7 +4,6 @@ layout: default
 ---
 
 # How to use GitHub Copilot app as a technical writer
-# How to use GitHub Copilot app as a technical writer
 
 GitHub Copilot app is a desktop application where an AI agent helps you work on files in a GitHub repository. You type what you need in plain English, the agent does the work, and you review it.
 
@@ -190,3 +189,8 @@ A good prompt tells the agent:
 
 GitHub Copilot app gives technical writers a simple way to proofread content, find broken links, and draft knowledge base articles using plain English. You don't need to know how to code, but you do need to write clear prompts and review every change. Start with small, low-risk tasks, and then take on larger ones as you gain confidence. Remember that the agent can help with the work, but you're responsible for the accuracy and quality of what you publish.
 
+For any query, contact me at **pankajsharmawriter@gmail.com**.
+
+## Reference
+
+-  [About me](./)
