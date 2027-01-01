@@ -190,7 +190,7 @@ A good prompt tells the agent:
 GitHub Copilot app gives technical writers a simple way to proofread content, find broken links, and draft knowledge base articles using plain English. You don't need to know how to code, but you do need to write clear prompts and review every change. Start with small, low-risk tasks, and then take on larger ones as you gain confidence. Remember that the agent can help with the work, but you're responsible for the accuracy and quality of what you publish.
 
 For any query, contact me at **pankajsharmawriter@gmail.com**.
-By - Pankaj Sharma
+
 
 ## Reference
 
