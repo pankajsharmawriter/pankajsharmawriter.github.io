@@ -639,7 +639,6 @@ Git commands give you full control over every step of your documentation workflo
 
 For any query, contact me at **pankajsharmawriter@gmail.com**.
 
-By Pankaj Sharma
 
 ## Reference
 
