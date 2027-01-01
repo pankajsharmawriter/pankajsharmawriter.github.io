@@ -557,6 +557,12 @@ Close all VS Code windows, open VS Code again, and then check that GitHub CLI is
 ```terminal
 gh --version
 ```
+If you get an error that says `gh` isn't recognized, run these commands to reload the PATH environment variable, and then check the version again:
+
+```terminal
+$env:Path = [Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [Environment]::GetEnvironmentVariable("Path","User")
+gh --version
+```
 
 Next, sign in to your GitHub account:
 
