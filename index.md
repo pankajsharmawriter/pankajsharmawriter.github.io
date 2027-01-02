@@ -56,4 +56,5 @@ For any query, contact me at **pankajsharmawriter@gmail.com**.
 -  [How to document a REST API with OpenAPI and Swagger](./openapi.md) 
 -   [How to use MadCap Flare Online as a Technical writer](./madcapflareonline.md)
 -   [How to use GitHub Copilot app as a technical writer](./githubcopilotapp.md)
+-   [How to publish Markdown documentation with GitHub Pages](./githubpages.md)
   
