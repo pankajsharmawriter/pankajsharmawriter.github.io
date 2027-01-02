@@ -237,3 +237,10 @@ Start with one article, and grow your portfolio from there.
 ## Next steps
 
 To understand how to use Git commands from the basics, see [Git commands](https://pankajsharmawriter.github.io/gitcommands.html).
+
+For any query, contact me at **pankajsharmawriter@gmail.com**.
+
+
+## Reference
+
+-  [About me](./)
